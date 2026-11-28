@@ -1,0 +1,6 @@
+For this project, Google Antigravity powered by the Gemini coding assistant was utilized as the primary development and debugging tool.
+During initial testing, handling corrupted or null array objects stored in localStorage caused the application to crash on startup.
+Additionally, typing in the task title input prematurely cleared due-date validation warnings before a valid date was provided.
+These issues were resolved by adding defensive element sanitization in loadTasksFromStorage to safely ignore malformed data.
+Input event listeners were also re-scoped so validation messages only clear when their corresponding input field is corrected.
+With additional development time, the tracker could be enhanced with drag-and-drop task reordering, priority tags, and due-date calendar sorting.

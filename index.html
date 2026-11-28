@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Task Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container" id="task-tracker-app">
+    <header class="app-header">
+      <h1 class="app-title">Mini Task Tracker</h1>
+      <p class="app-subtitle">Stay organized and track your daily priorities</p>
+    </header>
+
+    <section class="task-form-section" aria-labelledby="task-form-heading">
+      <h2 id="task-form-heading" class="section-heading">Add New Task</h2>
+      <form id="task-form" class="task-form" novalidate>
+        <div class="form-group">
+          <label for="task-title" class="form-label">Task Title</label>
+          <input
+            type="text"
+            id="task-title"
+            name="taskTitle"
+            class="form-input"
+            placeholder="Enter a task title..."
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="task-due-date" class="form-label">Due Date</label>
+          <input
+            type="date"
+            id="task-due-date"
+            name="dueDate"
+            class="form-input"
+            required
+          >
+        </div>
+
+        <button type="submit" id="add-task-btn" class="btn btn-primary">
+          Add Task
+        </button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="task-controls" id="task-controls" aria-label="Search and filter tasks">
+      <div class="search-group">
+        <label for="task-search" class="form-label">Search Tasks</label>
+        <input
+          type="search"
+          id="task-search"
+          name="taskSearch"
+          class="form-input"
+          placeholder="Search tasks by title..."
+        >
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter tasks by status">
+        <button
+          type="button"
+          id="filter-all"
+          class="filter-btn active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          id="filter-pending"
+          class="filter-btn"
+          data-filter="pending"
+          aria-pressed="false"
+        >
+          Pending
+        </button>
+        <button
+          type="button"
+          id="filter-done"
+          class="filter-btn"
+          data-filter="done"
+          aria-pressed="false"
+        >
+          Done
+        </button>
+      </div>
+    </section>
+
+    <section class="task-counter" id="task-counter" aria-label="Task summary" aria-live="polite">
+      <p class="counter-item">
+        Total Tasks: <span id="total-count">0</span>
+      </p>
+      <p class="counter-item">
+        Pending Tasks: <span id="pending-count">0</span>
+      </p>
+      <p class="counter-item">
+        Completed Tasks: <span id="completed-count">0</span>
+      </p>
+    </section>
+
+    <section class="task-list-section" aria-labelledby="task-list-heading">
+      <h2 id="task-list-heading" class="section-heading">Tasks</h2>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks to display.</p>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
